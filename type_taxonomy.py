@@ -7,8 +7,13 @@ def _create_overview_taxonomy(filepath:str, sheet_name:str,objecttypen_otl : lis
         pd.read_excel(filepath,
                       sheet_name =sheet_name)
     )
-    print(set(objecttypen_otl) & set(df.ExternalObjecttype_prefLabel.tolist()))
     assert len(set(objecttypen_otl) & set(df.ExternalObjecttype_prefLabel.tolist())) >= 1
+    # assets zonder eigen GISIB-objecttype (leeg, of in GISIB een type onder een ander objecttype)
+    # krijgen hun naam uit assets.py als Objecttype, zonder typering
+    otl_only = df.OTLClass_prefLabel.isin(objecttypen_otl) & ~df.OTLClass_prefLabel.isin(df.ExternalObjecttype_prefLabel)
+    df.loc[otl_only, "ExternalObjecttype_prefLabel"] = df.loc[otl_only, "OTLClass_prefLabel"]
+    df.loc[otl_only, ["ExternalValue_1_prefLabel", "ExternalValue_2_prefLabel", "ExternalValue_3_prefLabel"]] = None
+    print(set(objecttypen_otl) & set(df.ExternalObjecttype_prefLabel.tolist()))
     df = (df
         .loc[:,["ExternalObjecttype_prefLabel","ExternalValue_1_prefLabel","ExternalValue_2_prefLabel","ExternalValue_3_prefLabel"]]
         .loc[lambda df: df.ExternalObjecttype_prefLabel.isin(objecttypen_otl)]

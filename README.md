@@ -13,7 +13,7 @@ Binnen één bronbestand kunnen meerdere assets staan, en die staan niet allemaa
 | Beplantingen (`groen`) | Vochtmeter | 4 |
 | Bomen (`bomen`) | Boom | 3 |
 
-Het niveau bepaalt welke kolom `Objecttype` wordt; de niveaus daaronder worden `Type`, `Type gedetailleerd` en `Type extra gedetailleerd`, voor zover het bestand die niveaus heeft (tot en met niveau 5).
+Het niveau bepaalt welke kolom `Objecttype` wordt; de niveaus daaronder worden `Type`, `Type gedetailleerd` en `Type extra gedetailleerd`, voor zover het bestand die niveaus heeft (tot en met niveau 5). Assets zonder typering onder zich (de beregeningsonderdelen en Vochtmeter) krijgen een mapping met alleen het Objecttype (`mapping_attrs_niveau_3_alleen_objecttype`, `mapping_attrs_niveau_4_alleen_objecttype`). Elke waarde in `assets.py` is een Objecttype in de invulsheet.
 
 ## 📁 Benodigde invoer
 Je hebt de volgende Excel-bestanden (invulsheets/bronnen) nodig:
@@ -38,11 +38,11 @@ Elk bestand bevat minimaal de bladen:
 - `domain_values.py` — bouwt domeinwaarden (enumeraties) per asset naast elkaar:
   - `_domain_values(filepath, asset, sheet_name)` (privé, 1 bestand)
   - `create_domain_values(filepaths, assets_by_key, sheet_name, include)`
-- `type_taxonomy.py` — leest de taxonomie (`create_overview_taxonomy`) en maakt daarvan de hiërarchische **objecttype-tabel** (`create_type_table`) met tolerante kolomnaam-detectie en null-normalisatie.
+- `type_taxonomy.py` — leest de taxonomie (`create_overview_taxonomy`) en maakt daarvan de hiërarchische **objecttype-tabel** (`create_type_table`) met tolerante kolomnaam-detectie en null-normalisatie. Assets zonder eigen GISIB-objecttype krijgen hun naam uit `assets.py`.
 - `output_sheet.py` — Excel-hulpfuncties en `build_workbook_minimal(...)` voor de outputbladen.
 - `output_sheetnames.py` — `SHEETS_OUT` (Enum) met vaste bladnamen.
 - `toelichting_invulsheet.py` — `build_intro_text(...)` voor de Toelichting.
-- `mappings.py` — geneste kolom-mappings: per bestand een mapping per asset (welke kolommen worden gelezen/hernomen), met één mapping per niveau (`mapping_attrs_niveau_2`, `_3`, `_4`).
+- `mappings.py` — geneste kolom-mappings: per bestand een mapping per asset (welke kolommen worden gelezen/hernomen), met één mapping per niveau (`mapping_attrs_niveau_2`, `mapping_attrs_niveau_3`) en voor assets zonder typering een mapping met alleen het Objecttype (`mapping_attrs_niveau_3_alleen_objecttype`, `mapping_attrs_niveau_4_alleen_objecttype`).
 - `utils.py` — algemene hulpfuncties.
 - `main.py` — voorbeeld/entrypoint dat de volledige pipeline aanroept.
 
@@ -154,8 +154,8 @@ print(f"Gereed: {output_path}")
 **In een bestaand bestand** (zoals de beregeningsonderdelen in Beplantingen):
 1. Zoek in het blad `OTL Objecttypen Eigenschappen` op welk niveau (`OTLClass_subtype_N_prefLabel`) het asset staat.
 2. Voeg het asset toe aan `Assets` in `assets.py`.
-3. Voeg het asset in `mappings.py` toe onder het juiste bestand, met de mapping van dat niveau (bijv. `Assets.SPROEIKOP.value: mapping_attrs_niveau_3`).
-4. Staat het asset ook in het blad `Objecttypen`, dan komt het vanzelf in de keuzelijst Objecttype. Staat het er niet in, dan krijgt het wel een kolom in de attribuuttabel maar geen eigen rij in de taxonomie.
+3. Voeg het asset in `mappings.py` toe onder het juiste bestand, met de mapping van dat niveau. Heeft het asset geen typering onder zich, gebruik dan de mapping met alleen het Objecttype (bijv. `Assets.SPROEIKOP.value: mapping_attrs_niveau_3_alleen_objecttype`).
+4. De keuzelijst Objecttype komt uit het blad `Objecttypen` en gebruikt de namen uit `assets.py`. Heeft een asset daar geen eigen GISIB-objecttype (de kolom `ExternalObjecttype_prefLabel` is leeg, of GISIB kent het alleen als type onder een ander objecttype, zoals Bedieningspaneel onder Onderdeel), dan neemt `type_taxonomy.py` de OTL-naam (`OTLClass_prefLabel`) als Objecttype, zonder Type, Type gedetailleerd of Type extra gedetailleerd. Zo sluit de sleutel in de Invulsheet aan op de kolom in de attribuuttabel.
 5. Domeinwaarden worden per bestand gemaakt en krijgen het voorvoegsel van het hoofdasset (bij Beplantingen `Groenobject_`). Neem het asset daarom op in de hulpkolom J van de Invulsheet (zie `README_making_invulsheet.md`, stap 5.5).
 
 **Water (later):**

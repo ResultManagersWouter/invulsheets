@@ -19,11 +19,16 @@ mapping_attrs_niveau_3 = {
     "Demarcatie": "Demarcatie",
 }
 
-mapping_attrs_niveau_4 = {
-    "OTLClass_subtype_4_prefLabel": "Objecttype",
-    "OTLClass_subtype_5_prefLabel": "Type",
+# assets zonder Type, Type gedetailleerd en Type extra gedetailleerd: alleen het Objecttype
+mapping_attrs_niveau_3_alleen_objecttype = {
+    "OTLClass_subtype_3_prefLabel": "Objecttype",
     "OTLProperty_prefLabel": "OTLProperty_prefLabel",
-    "OTLClass_subtype_2_prefLabel": "OTLClass_subtype_2_prefLabel",
+    "Demarcatie": "Demarcatie",
+}
+
+mapping_attrs_niveau_4_alleen_objecttype = {
+    "OTLClass_subtype_4_prefLabel": "Objecttype",
+    "OTLProperty_prefLabel": "OTLProperty_prefLabel",
     "Demarcatie": "Demarcatie",
 }
 
@@ -36,15 +41,15 @@ maps = {
     "groen": {
         Assets.GROENOBJECT.value: mapping_attrs_niveau_2,
         Assets.TERREINDEEL.value: mapping_attrs_niveau_2,
-        Assets.SPROEIKOP.value: mapping_attrs_niveau_3,
-        Assets.VOCHTMETER.value: mapping_attrs_niveau_4,
-        Assets.WATERLEIDING.value: mapping_attrs_niveau_3,
-        Assets.BEREGENINGSLEIDING.value: mapping_attrs_niveau_3,
-        Assets.DRUPPELLEIDING.value: mapping_attrs_niveau_3,
-        Assets.ELEKTRAKABEL.value: mapping_attrs_niveau_3,
-        Assets.BEDIENINGSPANEEL.value: mapping_attrs_niveau_3,
-        Assets.BEREGENINGSKAST.value: mapping_attrs_niveau_3,
-        Assets.POMP.value: mapping_attrs_niveau_3,
+        Assets.SPROEIKOP.value: mapping_attrs_niveau_3_alleen_objecttype,
+        Assets.VOCHTMETER.value: mapping_attrs_niveau_4_alleen_objecttype,
+        Assets.WATERLEIDING.value: mapping_attrs_niveau_3_alleen_objecttype,
+        Assets.BEREGENINGSLEIDING.value: mapping_attrs_niveau_3_alleen_objecttype,
+        Assets.DRUPPELLEIDING.value: mapping_attrs_niveau_3_alleen_objecttype,
+        Assets.ELEKTRAKABEL.value: mapping_attrs_niveau_3_alleen_objecttype,
+        Assets.BEDIENINGSPANEEL.value: mapping_attrs_niveau_3_alleen_objecttype,
+        Assets.BEREGENINGSKAST.value: mapping_attrs_niveau_3_alleen_objecttype,
+        Assets.POMP.value: mapping_attrs_niveau_3_alleen_objecttype,
     },
     "bomen": {
         Assets.BOOM.value: mapping_attrs_niveau_3,
