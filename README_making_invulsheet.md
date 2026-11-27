@@ -164,13 +164,15 @@ EN:
 Naar beneden doortrekken tot en met einde tabel (cell 101)
 
 ### 5.5  hulpkolom / helper column (J2)
+De domeinwaarden van Beplantingen staan onder het voorvoegsel `Groenobject_`, ook die van Terreindeel en de beregeningsonderdelen. Deze kolom zet die objecttypen daarom om naar `Groenobject`.
+
 **NL:**
 ```
-=ALS($D2<>"";ALS($D2="Terreindeel";"Groenobject";$D2);"")
+=ALS($D2<>"";ALS(OF($D2="Terreindeel";$D2="Sproeikop";$D2="Vochtmeter";$D2="Waterleiding";$D2="Beregeningsleiding";$D2="Druppelleiding";$D2="Elektrakabel";$D2="Bedieningspaneel";$D2="Beregeningskast";$D2="Pomp");"Groenobject";$D2);"")
 ```
 **EN:**
 ```
-=IF($D2<>"";IF($D2="Terreindeel";"Groenobject";$D2);"")
+=IF($D2<>"";IF(OR($D2="Terreindeel";$D2="Sproeikop";$D2="Vochtmeter";$D2="Waterleiding";$D2="Beregeningsleiding";$D2="Druppelleiding";$D2="Elektrakabel";$D2="Bedieningspaneel";$D2="Beregeningskast";$D2="Pomp");"Groenobject";$D2);"")
 ```
 Naar beneden doortrekken tot en met einde tabel (cell 101)
 ---

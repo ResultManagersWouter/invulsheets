@@ -11,7 +11,7 @@ def build_intro_text(fp_bomen: str, fp_beplanting: str, fp_verharding: str) -> s
 
 Op basis van de OTL-exports van verschillende assets is dit invulsheet opgesteld. Het betreft de volgende assettypen:
 
-- Beplantingen (OTL {ver_bepl}) - groenobjecten en terreindelen
+- Beplantingen (OTL {ver_bepl}) - groenobjecten, terreindelen en onderdelen van de beregening (zoals sproeikoppen, leidingen, pompen en vochtmeters)
 
 - Verhardingen (OTL {ver_verh})
 
