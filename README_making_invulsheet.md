@@ -253,11 +253,18 @@ _Blank = variabelen!$B$1
 ---
 
 ## 🧮 Stap 9 — Datavalidatie matrix / Data validation (matrix)
-**NL (bijv. K2):**
+
+### 9.1 Gegevensvalidatie openen / Open data validation
+**NL:** Selecteer K2 en ga naar Gegevensvalidatie → Lijst (onder Toestaan) → Bron.
+
+**EN:** Select K2 and go to Data Validation → List (Allow) → Source.
+
+### 9.2 Formule in Bron / Formula in Source
+**NL (bijv. K2 → Gegevensvalidatie → Lijst (onder Toestaan) → Bron):**
 ```
 =ALS(ISVERWIJZING(INDIRECT($J2 & "_" & SUBSTITUEREN(SUBSTITUEREN(K$1;" ";"_");"-";"_")));INDIRECT($J2 & "_" & SUBSTITUEREN(SUBSTITUEREN(K$1;" ";"_");"-";"_"));_Blank)
 ```
-**EN (e.g., K2):**
+**EN (e.g., K2 → Data Validation → List (Allow) → Source):**
 ```
 =IF(ISREF(INDIRECT($J2 & "_" & SUBSTITUTE(SUBSTITUTE(K$1;" ";"_");"-";"_")));INDIRECT($J2 & "_" & SUBSTITUTE(SUBSTITUTE(K$1;" ";"_");"-";"_"));_Blank)
 ```
